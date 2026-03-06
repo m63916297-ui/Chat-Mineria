@@ -1,0 +1,105 @@
+project:
+  name: "MineriaLangChain"
+  version: "1.0.0"
+  description: "Sistema de Agentes IA para Empresa Minera"
+  environment: "production"
+
+llm:
+  provider: "openai"
+  model: "gpt-4-turbo-preview"
+  temperature: 0.1
+  max_tokens: 4000
+  api_key_env: "OPENAI_API_KEY"
+
+memory:
+  type: "redis"
+  redis_url: "redis://localhost:6379"
+  session_ttl: 3600
+  max_history: 100
+
+orchestration:
+  type: "langgraph"
+  checkpointer_enabled: true
+  interrupt_before: []
+  interrupt_after: []
+
+departments:
+  - name: "extraccion_minera"
+    agents:
+      - "operaciones_extraccion"
+      - "seguridad_minera"
+      - "mantenimiento_equipos"
+    priority: 1
+  - name: "fundicion"
+    agents:
+      - "procesos_fundicion"
+      - "control_calidad_fundido"
+      - "gestion_crisoles"
+    priority: 2
+  - name: "recursos_humanos"
+    agents:
+      - "administracion_personal"
+      - "relaciones_laborales"
+      - "capacitacion"
+    priority: 3
+  - name: "seleccion_personal"
+    agents:
+      - "reclutamiento"
+      - "evaluacion_candidatos"
+      - "onboarding"
+    priority: 3
+  - name: "materias_primas"
+    agents:
+      - "abastecimiento"
+      - "gestion_inventarios"
+      - "control_calidad_insumos"
+    priority: 2
+  - name: "finanzas"
+    agents:
+      - "contabilidad"
+      - "presupuestos"
+      - "analisis_financiero"
+    priority: 4
+  - name: "legal"
+    agents:
+      - "contratos"
+      - "cumplimiento_normativo"
+      - "litigios"
+    priority: 4
+  - name: "procesamiento"
+    agents:
+      - "concentracion"
+      - "flotacion"
+      - "lixiviacion"
+    priority: 2
+  - name: "exportacion"
+    agents:
+      - "logistica_exportacion"
+      - "aduanas"
+      - "documentacion_export"
+    priority: 2
+
+skills_config:
+  enabled: true
+  auto_load: true
+  skill_directory: "skills"
+
+rules_config:
+  enabled: true
+  rules_directory: "rules"
+  cache_enabled: true
+
+workflows:
+  default_timeout: 300
+  max_retries: 3
+  retry_delay: 5
+
+logging:
+  level: "INFO"
+  format: "json"
+  output: "logs/app.log"
+
+security:
+  encryption_enabled: true
+  pii_masking: true
+  audit_logging: true
